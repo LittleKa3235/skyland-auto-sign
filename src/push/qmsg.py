@@ -14,24 +14,21 @@ def push_qmsg(all_logs: list[str]):
     #   QQ: 可选，指定要接收消息的QQ号或者QQ群。多个以英文逗号分割，例如：12345,12346。
     #   BOT： 可选，机器人的QQ号。
     token = os.environ.get('QMSG_TOKEN', '').strip()
-    qq = os.environ.get('QQ', '').strip()
-    bot = os.environ.get('BOT', '').strip()
+    group = os.environ.get('QMSG_GROUP', '').strip()
     if not token:
         return
     
     title = f'森空岛自动签到结果 - {date.today().strftime("%Y-%m-%d")}'
     desp = '\n'.join(all_logs) if all_logs else '今日无可用账号或无输出'
-    api = f"https://qmsg.zendee.cn/jsend/{token}" #私聊
-    #api = f"https://qmsg.zendee.cn/jgroup/{token}" #群聊
+    api = f"https://qmsg.zendee.cn/v3/send/{token}"
     payload = {
         "msg": f"{title}\n{desp}",
-        "qq": qq,
-        "bot": bot,
+        "group": group,
     }
 
     try:
         r = requests.post(api, json=payload)
-        ok = (r.status_code == 200)
+        ok = (r.success == true)
         if not ok:
             logging.error(f"qmsg推送失败,http代码{r.status_code},{r.text}")
     except Exception as e:
