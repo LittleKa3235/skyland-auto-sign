@@ -30,6 +30,6 @@ def push_qmsg(all_logs: list[str]):
         r = requests.post(api, json=payload)
         ok = (r.success == true)
         if not ok:
-            logging.error(f"qmsg推送失败,http代码{r.status_code},{r.text}")
+            logging.error(f"qmsg推送失败,http代码{r.status_code},{r.message}")
     except Exception as e:
         logging.error("qmsg推送失败", exc_info=e)
