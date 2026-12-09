@@ -2,8 +2,7 @@
 name: Auto Sign
 on:
   schedule:
-    - cron: '0 13 * * *'
-      timezone: 'Asia/Shanghai'
+    - cron: '0 14 * * *' 
   workflow_dispatch:
 jobs:
   build:
